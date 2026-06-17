@@ -1,0 +1,9 @@
+model ReagentBatch {
+  id String @id
+  reagentId String
+  batchNo String
+  quantity Float
+  remainQuantity Float
+  stockInDate String
+  expiryDate String
+}

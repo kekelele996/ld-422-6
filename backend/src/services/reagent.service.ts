@@ -1,6 +1,6 @@
-import { reagentUsages, reagents } from "../prisma/seeds/seed.ts";
+import { reagentBatches, reagentUsages, reagents } from "../prisma/seeds/seed.ts";
 import { HazardLevel, StorageCondition } from "../types/enums.ts";
-import type { Reagent } from "../types/interfaces.ts";
+import type { Reagent, ReagentBatch } from "../types/interfaces.ts";
 import { ApiError } from "../utils/response.ts";
 
 export const reagentService = {
@@ -10,7 +10,10 @@ export const reagentService = {
   detail(id: string) {
     const reagent = reagents.find((item) => item.id === id);
     if (!reagent) throw new ApiError(404, "REAGENT_NOT_FOUND", "试剂不存在");
-    return { ...reagent, usageHistory: reagentUsages.filter((usage) => usage.reagentId === id) };
+    const batches = reagentBatches
+      .filter((b) => b.reagentId === id && b.remainQuantity > 0)
+      .sort((a, b) => a.stockInDate.localeCompare(b.stockInDate));
+    return { ...reagent, batches, usageHistory: reagentUsages.filter((usage) => usage.reagentId === id) };
   },
   create(input: Partial<Reagent>) {
     const reagent: Reagent = {
@@ -30,10 +33,28 @@ export const reagentService = {
     reagents.unshift(reagent);
     return reagent;
   },
-  stockIn(id: string, quantity: number) {
+  stockIn(id: string, quantity: number, batchNo: string, stockInDate: string, expiryDate: string) {
     const reagent = reagents.find((item) => item.id === id);
     if (!reagent) throw new ApiError(404, "REAGENT_NOT_FOUND", "试剂不存在");
+    if (quantity <= 0) throw new ApiError(400, "QUANTITY_INVALID", "入库数量必须大于 0");
     reagent.stock += quantity;
-    return reagent;
+    const batch: ReagentBatch = {
+      id: `bat-${Date.now()}`,
+      reagentId: id,
+      batchNo,
+      quantity,
+      remainQuantity: quantity,
+      stockInDate,
+      expiryDate
+    };
+    reagentBatches.unshift(batch);
+    return { reagent, batch };
+  },
+  listBatches(reagentId: string) {
+    const reagent = reagents.find((item) => item.id === reagentId);
+    if (!reagent) throw new ApiError(404, "REAGENT_NOT_FOUND", "试剂不存在");
+    return reagentBatches
+      .filter((b) => b.reagentId === reagentId)
+      .sort((a, b) => a.stockInDate.localeCompare(b.stockInDate));
   }
 };

@@ -61,6 +61,17 @@ model ReagentUsage {
   experimentId String
   purpose String
   approverId String?
+  batchId String?
+}
+
+model ReagentBatch {
+  id String @id
+  reagentId String
+  batchNo String
+  quantity Float
+  remainQuantity Float
+  stockInDate String
+  expiryDate String
 }
 
 model ProjectMember {

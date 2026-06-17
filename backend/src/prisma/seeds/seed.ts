@@ -1,5 +1,5 @@
 import { HazardLevel, ProjectStatus, ReviewStatus, StorageCondition } from "../../types/enums.ts";
-import type { AuditLog, ExperimentRecord, ProjectMember, Reagent, ReagentUsage, ResearchProject, User } from "../../types/interfaces.ts";
+import type { AuditLog, ExperimentRecord, ProjectMember, Reagent, ReagentBatch, ReagentUsage, ResearchProject, User } from "../../types/interfaces.ts";
 
 export const users: User[] = [
   { id: "u-admin", name: "平台管理员", role: "Admin" },
@@ -26,8 +26,15 @@ export const reagents: Reagent[] = [
 ];
 
 export const reagentUsages: ReagentUsage[] = [
-  { id: "use-001", reagentId: "rg-ethanol", userId: "u-researcher", quantity: 0.5, usedAt: "2026-06-09", experimentId: "ex-001", purpose: "样本固定", approverId: "u-pi" },
-  { id: "use-002", reagentId: "rg-pbs", userId: "u-student", quantity: 2, usedAt: "2026-06-10", experimentId: "ex-002", purpose: "样本清洗", approverId: "u-researcher" }
+  { id: "use-001", reagentId: "rg-ethanol", userId: "u-researcher", quantity: 0.5, usedAt: "2026-06-09", experimentId: "ex-001", purpose: "样本固定", approverId: "u-pi", batchId: "bat-eth-01" },
+  { id: "use-002", reagentId: "rg-pbs", userId: "u-student", quantity: 2, usedAt: "2026-06-10", experimentId: "ex-002", purpose: "样本清洗", approverId: "u-researcher", batchId: "bat-pbs-01" }
+];
+
+export const reagentBatches: ReagentBatch[] = [
+  { id: "bat-eth-01", reagentId: "rg-ethanol", batchNo: "ETH-20260101", quantity: 5, remainQuantity: 4.5, stockInDate: "2026-01-01", expiryDate: "2027-01-01" },
+  { id: "bat-pbs-01", reagentId: "rg-pbs", batchNo: "PBS-20260315", quantity: 10, remainQuantity: 8, stockInDate: "2026-03-15", expiryDate: "2027-03-15" },
+  { id: "bat-pbs-02", reagentId: "rg-pbs", batchNo: "PBS-20260501", quantity: 10, remainQuantity: 10, stockInDate: "2026-05-01", expiryDate: "2027-05-01" },
+  { id: "bat-acid-01", reagentId: "rg-acid", batchNo: "HCL-20260410", quantity: 900, remainQuantity: 900, stockInDate: "2026-04-10", expiryDate: "2027-10-10" }
 ];
 
 export const members: ProjectMember[] = [

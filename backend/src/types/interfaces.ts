@@ -52,6 +52,16 @@ export type ReagentUsage = {
   experimentId: string;
   purpose: string;
   approverId?: string;
+  batchId?: string;
+};
+export type ReagentBatch = {
+  id: string;
+  reagentId: string;
+  batchNo: string;
+  quantity: number;
+  remainQuantity: number;
+  stockInDate: string;
+  expiryDate: string;
 };
 export type ProjectMember = {
   id: string;
